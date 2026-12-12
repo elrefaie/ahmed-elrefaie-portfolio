@@ -9,6 +9,7 @@
 <meta property="og:description" content="Enterprise systems on Oracle APEX and PL/SQL. Archiving, tasks, e-invoicing, ticketing." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#0A0A0B" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23EFE8DA' text-anchor='middle'%3EAE%3C/text%3E%3Ccircle cx='50' cy='46' r='3' fill='%23E24E2B'/%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,9 +31,20 @@
   <div class="nav-right">
     <span class="nav-status"><i class="dot"></i><span data-i18n="status.available">Available for work</span></span>
     <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
-    <a class="btn btn-sm" href="https://ahmed-elrefaie.pages.dev/Ahmed%20Elrefaie%20cv.pdf" download data-i18n="nav.cv">CV</a>
+    <a class="btn btn-sm cv-dl" href="https://ahmed-elrefaie.pages.dev/Ahmed%20Elrefaie%20cv.pdf" download data-i18n="nav.cv">CV</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel"><span></span><span></span></button>
   </div>
 </header>
+
+<div class="menu-panel" id="menuPanel" aria-hidden="true">
+  <nav aria-label="Sections">
+    <a href="#profile" data-i18n="nav.profile">Profile</a>
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#experience" data-i18n="nav.experience">Experience</a>
+    <a href="#process" data-i18n="nav.process">Process</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+</div>
 
 <main id="top">
 
@@ -48,7 +60,7 @@
         </div>
         <div class="hero-cta reveal">
           <a class="btn" href="#work" data-i18n="hero.ctaWork">See the work</a>
-          <a class="btn btn-ghost" href="https://ahmed-elrefaie.pages.dev/Ahmed%20Elrefaie%20cv.pdf" download><span data-i18n="hero.ctaCv">Download CV</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" class="cv-dl" href="https://ahmed-elrefaie.pages.dev/Ahmed%20Elrefaie%20cv.pdf" download><span data-i18n="hero.ctaCv">Download CV</span> <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
@@ -314,7 +326,7 @@ END;</code></pre></div>
           <p class="contact-lede reveal" data-i18n="contact.lede">Open to full-time Oracle APEX roles and contract builds, in Cairo or remote. Tell me what the system has to do and I'll tell you how I'd build it.</p>
         </div>
         <div class="contact-actions reveal">
-          <a class="btn btn-solid" href="https://ahmed-elrefaie.pages.dev/Ahmed%20Elrefaie%20cv.pdf" download><span data-i18n="contact.cv">Download CV</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-solid" class="cv-dl" href="https://ahmed-elrefaie.pages.dev/Ahmed%20Elrefaie%20cv.pdf" download><span data-i18n="contact.cv">Download CV</span> <span aria-hidden="true">↓</span></a>
           <a class="btn btn-line" href="https://wa.me/201096396310" target="_blank" rel="noopener"><span data-i18n="contact.wa">WhatsApp</span> <span aria-hidden="true">↗</span></a>
           <a class="btn btn-line" href="mailto:ahmed.elrefaie010@gmail.com"><span data-i18n="contact.email">Email</span> <span aria-hidden="true">↗</span></a>
           <div class="contact-links">
@@ -336,10 +348,11 @@ END;</code></pre></div>
 <div class="statusbar" role="status" aria-label="Availability and local time">
   <span class="sb-left"><i class="dot"></i><span data-i18n="status.available">Available for work</span></span>
   <span class="sb-mid"><span data-i18n="status.city">Cairo, EG</span> <span id="clock" class="mono">--:--:--</span></span>
-  <a class="sb-right" href="https://ahmed-elrefaie.pages.dev/Ahmed%20Elrefaie%20cv.pdf" download><span data-i18n="sb.cv">Download CV</span> <span aria-hidden="true">↓</span></a>
+  <a class="sb-right" class="cv-dl" href="https://ahmed-elrefaie.pages.dev/Ahmed%20Elrefaie%20cv.pdf" download><span data-i18n="sb.cv">Download CV</span> <span aria-hidden="true">↓</span></a>
 </div>
 
 <script src="i18n.js"></script>
+<script src="cv-data.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
