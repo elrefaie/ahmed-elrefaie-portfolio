@@ -262,3 +262,49 @@
     if (!reduce) loop();
   }
 })();
+
+/* ---------- mobile menu ---------- */
+(function () {
+  var btn = document.getElementById('menuBtn');
+  var panel = document.getElementById('menuPanel');
+  if (!btn || !panel) return;
+  function setOpen(open) {
+    panel.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('menu-open', open);
+  }
+  btn.addEventListener('click', function () {
+    setOpen(!panel.classList.contains('open'));
+  });
+  panel.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setOpen(false);
+  });
+})();
+
+/* ---------- CV download from in-repo PDF ---------- */
+(function () {
+  var links = document.querySelectorAll('.cv-dl');
+  if (!links.length || !window.CV_PDF_B64) return;
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      try {
+        var bin = atob(window.CV_PDF_B64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var blob = new Blob([bytes], { type: 'application/pdf' });
+        var url = URL.createObjectURL(blob);
+        var t = document.createElement('a');
+        t.href = url; t.download = 'Ahmed Elrefaie CV.pdf';
+        document.body.appendChild(t); t.click(); t.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      } catch (err) {
+        window.location.href = a.getAttribute('href');
+      }
+    });
+  });
+})();
